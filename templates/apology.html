@@ -12,6 +12,13 @@
 
 <body>
 
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="{{ url_for('static', filename='music/birthday.mp3') }}"
+                type="audio/mpeg">
+    </audio>
+
+
     <!-- PAGE 1: WELCOME -->
     <section id="welcomePage" class="page active">
 
@@ -86,6 +93,11 @@
 
     <!-- PAGE 3: APOLOGY LETTER -->
     <section id="letterPage" class="page">
+
+        <!-- MUSIC CONTROL -->
+        <button id="musicToggle" class="music-toggle">
+            🔊 Music ON
+        </button>
 
         <div class="letter">
 
