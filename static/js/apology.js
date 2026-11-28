@@ -36,11 +36,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==============================
-    // MUSIC ELEMENTS
+    // BACKGROUND MUSIC
     // ==============================
 
     const bgMusic = document.getElementById("bgMusic");
-    const musicToggle = document.getElementById("musicToggle");
+
+    if (bgMusic) {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        bgMusic.volume = 0.35;
+        bgMusic.muted = true;
+    }
 
 
     // ==============================
@@ -63,24 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==============================
-    // INITIAL MUSIC SETTINGS
-    // ==============================
-
-    if (bgMusic) {
-
-        bgMusic.pause();
-        bgMusic.currentTime = 0;
-        bgMusic.volume = 0.35;
-
-    }
-
-    // Hide music button until Page 3
-    if (musicToggle) {
-        musicToggle.style.display = "none";
-    }
-
-
-    // ==============================
     // PAGE NAVIGATION
     // ==============================
 
@@ -89,9 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!page) return;
 
         document.querySelectorAll(".page").forEach(item => {
-
             item.classList.remove("active");
-
         });
 
         page.classList.add("active");
@@ -106,97 +92,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==============================
     // MUSIC START FUNCTION
-    // Music starts only on Page 3
     // ==============================
 
     function startMusic() {
 
         if (!bgMusic) {
-
             console.error("Background music element not found.");
             return;
-
         }
 
-        if (musicToggle) {
-            musicToggle.style.display = "block";
-            musicToggle.textContent = "▶ Play Music";
-        }
+        // Enable sound only on Page 3
+        bgMusic.muted = false;
+        bgMusic.volume = 0.35;
 
-        bgMusic.play()
-            .then(() => {
+        // If audio was not started earlier, try again
+        if (bgMusic.paused) {
 
-                if (musicToggle) {
-                    musicToggle.textContent = "🔊 Music ON";
-                }
-
-            })
-            .catch(error => {
-
-                console.log("Autoplay was blocked:", error);
-
-                if (musicToggle) {
-                    musicToggle.textContent = "▶ Play Music";
-                }
-
+            bgMusic.play().catch(error => {
+                console.error("Music playback failed:", error);
             });
 
-    }
-
-
-    // ==============================
-    // MUSIC ON / OFF BUTTON
-    // ==============================
-
-    if (musicToggle && bgMusic) {
-
-        musicToggle.addEventListener("click", () => {
-
-            if (bgMusic.paused) {
-
-                bgMusic.play()
-                    .then(() => {
-
-                        musicToggle.textContent = "🔊 Music ON";
-
-                    })
-                    .catch(error => {
-
-                        console.error("Music playback failed:", error);
-
-                        musicToggle.textContent = "▶ Play Music";
-
-                    });
-
-            } else {
-
-                bgMusic.pause();
-
-                musicToggle.textContent = "🔇 Music OFF";
-
-            }
-
-        });
-
-    }
-
-
-    // Update button if music is paused or stopped
-    if (bgMusic && musicToggle) {
-
-        bgMusic.addEventListener("pause", () => {
-
-            if (musicToggle.style.display !== "none") {
-                musicToggle.textContent = "🔇 Music OFF";
-            }
-
-        });
-
-        bgMusic.addEventListener("play", () => {
-
-            musicToggle.textContent = "🔊 Music ON";
-
-        });
+        }
 
     }
 
@@ -259,9 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (star) {
-
             star.textContent = "💖";
-
         }
 
         setTimeout(() => {
@@ -305,6 +219,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         bottleBtn.disabled = true;
 
+
+        // Start audio silently during the bottle click
+        // This attempts to satisfy browser autoplay rules
+
+        if (bgMusic) {
+
+            bgMusic.muted = true;
+            bgMusic.volume = 0.35;
+
+            bgMusic.play().catch(error => {
+
+                console.error("Audio could not start:", error);
+
+            });
+
+        }
+
+
         bottleBtn.textContent =
             "Sending your message... 💌";
 
@@ -318,7 +250,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Paper airplane animation
+        // PAPER AIRPLANE ANIMATION
+
         setTimeout(() => {
 
             paperPlane.classList.add("fly");
@@ -336,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             revealLetter();
 
-            // Start music only on Page 3
+            // Music sound starts on Page 3
             startMusic();
 
         }, 2600);
@@ -351,8 +284,11 @@ document.addEventListener("DOMContentLoaded", () => {
     showPage(welcomePage);
 
     if (bgMusic) {
+
         bgMusic.pause();
         bgMusic.currentTime = 0;
+        bgMusic.muted = true;
+
     }
 
 });
