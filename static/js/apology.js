@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const noBtn = document.getElementById("noBtn");
     const bottleBtn = document.getElementById("bottleBtn");
 
+    // TEDDY ELEMENTS
+    const teddy = document.querySelector(".teddy-bear");
+    const star = document.querySelector(".glowing-star");
+
     // BOTTLE ELEMENTS
     const messageBottle = document.getElementById("messageBottle");
     const paperPlane = document.getElementById("paperPlane");
@@ -25,8 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+
     // PAGE NAVIGATION
     function showPage(page) {
+
         if (!page) return;
 
         document.querySelectorAll(".page").forEach(item => {
@@ -34,11 +40,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         page.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     }
+
 
     // NO BUTTON MOVEMENT
     function moveNoButton() {
+
         const maxX = Math.max(
             10,
             window.innerWidth - noBtn.offsetWidth - 20
@@ -50,8 +62,13 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         noBtn.style.position = "fixed";
-        noBtn.style.left = Math.random() * maxX + "px";
-        noBtn.style.top = Math.random() * maxY + "px";
+        noBtn.style.zIndex = "999";
+
+        noBtn.style.left =
+            Math.random() * maxX + "px";
+
+        noBtn.style.top =
+            Math.random() * maxY + "px";
     }
 
     noBtn.addEventListener("mouseenter", moveNoButton);
@@ -61,16 +78,20 @@ document.addEventListener("DOMContentLoaded", () => {
         moveNoButton();
     });
 
-    // YES BUTTON - OPEN BOTTLE PAGE
+
+    // YES BUTTON - TEDDY ANIMATION
     yesBtn.addEventListener("click", () => {
+
+        if (yesBtn.disabled) return;
 
         yesBtn.disabled = true;
 
-        const girl = document.querySelector(".illustrated-girl");
-        const star = document.querySelector(".glowing-star");
+        if (teddy) {
 
-        if (girl) {
-            girl.style.animation = "float .35s ease-in-out 4";
+            teddy.style.animation =
+                "teddyWiggle 0.3s ease-in-out 5";
+
+            teddy.style.transform = "scale(1.15)";
         }
 
         if (star) {
@@ -78,13 +99,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         setTimeout(() => {
+
             showPage(bottlePage);
+
             yesBtn.disabled = false;
-        }, 1500);
+
+        }, 1800);
+
     });
+
 
     // LETTER REVEAL
     function revealLetter() {
+
         const letter = document.querySelector(".letter");
 
         if (!letter) return;
@@ -96,29 +123,40 @@ document.addEventListener("DOMContentLoaded", () => {
         letter.classList.add("letter-reveal");
     }
 
+
     // OPEN BOTTLE AND SEND PAPER AIRPLANE
     bottleBtn.addEventListener("click", () => {
 
         if (bottleBtn.disabled) return;
 
         bottleBtn.disabled = true;
-        bottleBtn.textContent = "Sending your message... 💌";
+
+        bottleBtn.textContent =
+            "Sending your message... 💌";
 
         messageBottle.classList.add("opening");
 
         if (bottleCaption) {
+
             bottleCaption.textContent =
                 "A little message is on its way to you... ❤️";
+
         }
 
         setTimeout(() => {
+
             paperPlane.classList.add("fly");
+
         }, 400);
+
 
         // OPEN APOLOGY LETTER
         setTimeout(() => {
+
             showPage(letterPage);
+
             revealLetter();
+
         }, 2600);
 
     });
