@@ -3,24 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>A Little Sorry ❤️</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/apology.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/apology.css') }}">
 </head>
+
 <body>
 
     <!-- PAGE 1: WELCOME -->
     <section id="welcomePage" class="page active">
+
         <div class="welcome-art">
+
             <div class="glowing-star">✨</div>
-            <div class="illustrated-girl">👧🏻</div>
+
+            <!-- Animated Teddy Bear -->
+            <div class="teddy-container">
+                <div class="teddy-bear">🧸</div>
+                <div class="teddy-shadow"></div>
+            </div>
+
+            <div class="floating-heart heart-one">❤️</div>
+            <div class="floating-heart heart-two">💕</div>
+            <div class="floating-heart heart-three">💗</div>
+
         </div>
 
-        <h1>Will you accept my sorry?</h1>
+        <h1>Hey Beautiful! ❤️</h1>
+
+        <h2>Will you accept my sorry?</h2>
 
         <div class="button-group">
             <button id="yesBtn">Yes ❤️</button>
             <button id="noBtn">No 🙈</button>
         </div>
+
     </section>
 
 
@@ -58,7 +77,9 @@
             A little message is waiting for you...
         </h2>
 
-        <button id="bottleBtn">Open the bottle 💌</button>
+        <button id="bottleBtn">
+            Open the bottle 💌
+        </button>
 
     </section>
 
@@ -68,9 +89,11 @@
 
         <div class="letter">
 
-            <div class="letter-decoration">✦　❀　✦</div>
+            <div class="letter-decoration">
+                ✦　❀　✦
+            </div>
 
-            <h1>Appy ❤️</h1>
+            <h1>kanmani ❤️</h1>
 
             <p>
                 I know things haven't been okay between us,
@@ -78,9 +101,9 @@
             </p>
 
             <p>
-                I don't want to justify my mistakes.
+                I don't want to justify my mistake.
                 I know I made a mistake, and I am really sorry,
-                nana. 🥺
+                Ra 🥺
             </p>
 
             <p>
@@ -91,7 +114,7 @@
 
             <p>
                 I just wanted to say this from my heart —
-                I'm truly sorry, Appy. ❤️
+                I'm truly sorry, harshi. ❤️
             </p>
 
 
@@ -114,7 +137,9 @@
                     Will you accept my sorry?
                 </div>
 
-                <div class="ending-heart">❤️</div>
+                <div class="ending-heart">
+                    ❤️
+                </div>
 
             </div>
 
@@ -127,6 +152,7 @@
     </section>
 
 
+    <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/apology.js') }}"></script>
 
 </body>
