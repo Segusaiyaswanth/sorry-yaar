@@ -62,8 +62,6 @@ body {
     align-items: center;
 }
 
-/* Teddy container */
-
 .teddy-container {
     position: relative;
     z-index: 2;
@@ -72,8 +70,6 @@ body {
     align-items: center;
     animation: teddyFloat 2.5s ease-in-out infinite;
 }
-
-/* Teddy bear */
 
 .teddy-bear {
     font-size: clamp(125px, 30vw, 175px);
@@ -103,8 +99,6 @@ body {
         transform: rotate(5deg) scale(1.03);
     }
 }
-
-/* Teddy shadow */
 
 .teddy-shadow {
     width: 105px;
@@ -665,6 +659,33 @@ button:hover {
 
 
 /* ==============================
+   MUSIC ON/OFF BUTTON
+============================== */
+
+.music-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 1000;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 25px;
+    background: linear-gradient(135deg, #9b59b6, #e85d99);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 7px 20px rgba(255, 120, 180, 0.4);
+}
+
+
+/* ==============================
    MOBILE RESPONSIVE SETTINGS
 ============================== */
 
@@ -729,5 +750,12 @@ button:hover {
     .crying-face {
         width: 68px;
         height: 68px;
+    }
+
+    .music-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 9px 14px;
+        font-size: 12px;
     }
 }
